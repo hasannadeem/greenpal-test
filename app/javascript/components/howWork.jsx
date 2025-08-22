@@ -45,7 +45,7 @@ export default function HowWork({
             <p className="text-gray-700 text-lg leading-relaxed mb-6">
               How long did it take you to contract a cheap lawn mower the last time? If it took you more than 
               an hour you are wasting thirty minutes of your life. GreenPal can connect you not only to the same 
-              landscapers in Indianapolis, IN t
+              landscapers in Indianapolis, IN
             </p>
             
             <div className="text-center">

@@ -44,6 +44,24 @@ export default function Leaderboard({
       ],
       additionalServices: 7,
       hasCrown: false
+    },
+    {
+      rank: 3,
+      name: 'Elite Lawn Masters',
+      image: '/pfp.jpg',
+      ranking: 'Ranked #3 in Texas',
+      rating: 4,
+      reliabilityRating: 87,
+      price: 48,
+      totalEarned: 76543,
+      location: 'Indianapolis, IN',
+      lawnsCount: 78,
+      hiredTimes: 65,
+      services: [
+        { name: 'Edging Services', available: true, icon: '✂️' }
+      ],
+      additionalServices: 6,
+      hasCrown: false
     }
   ];
 
@@ -75,11 +93,11 @@ export default function Leaderboard({
         {/* Provider Cards Carousel */}
         <div className="relative overflow-hidden">
           <div 
-            className="flex transition-transform duration-300 ease-in-out gap-3 pl-4 sm:pl-6 lg:pl-8"
-            style={{ transform: `translateX(-${currentSlide * (300 + 12)}px)` }}
+            className="flex transition-transform duration-300 ease-in-out gap-2 sm:gap-3 pl-2 sm:pl-4 lg:pl-8"
+            style={{ transform: `translateX(-${currentSlide * (270 + 8)}px)` }}
           >
             {providers.map((provider, index) => (
-              <div key={index} className="flex-shrink-0" style={{ width: '300px' }}>
+              <div key={index} className="flex-shrink-0" style={{ width: '270px' }}>
                 <div className="bg-white rounded-lg p-4">
                   {/* Rank and Crown */}
                   <div className="flex items-center justify-between mb-4">

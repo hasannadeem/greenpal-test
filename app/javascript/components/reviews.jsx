@@ -76,7 +76,7 @@ export default function Reviews({
   ];
 
   const renderStars = (rating, size = 'small') => {
-    const starSize = size === 'large' ? 'w-5 h-5' : 'w-4 h-4';
+    const starSize = size === 'large' ? 'w-6 h-6' : 'w-5 h-5';
     return Array.from({ length: 5 }, (_, i) => (
       <svg
         key={i}
@@ -90,7 +90,7 @@ export default function Reviews({
   };
 
   return (
-    <section className={`py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-white ${className}`} {...props}>
+    <section className={`pt-6 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-white ${className}`} {...props}>
       <div className="max-w-2xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
@@ -152,60 +152,73 @@ export default function Reviews({
           </div>
         </div>
 
-        {/* Reviews List */}
-        <div className="space-y-6 mb-8">
-          {reviews.map((review) => (
-            <div key={review.id} className="border-b border-gray-200 pb-6">
-              {/* Stars */}
-              <div className="flex items-center mb-2">
-                <div className="flex mr-2">
-                  {renderStars(review.rating, 'large')}
-                </div>
-                {review.verified && (
-                  <div className="flex items-center text-green-600 text-sm">
+        {/* Reviews List with Overlay */}
+        <div className="relative">
+          <div className="space-y-6 mb-8">
+            {reviews.map((review, index) => (
+              <div key={review.id}>
+                {/* Line break before each review */}
+                <div className="border-b border-gray-200 mb-6"></div>
+                
+                <div className="pb-6">
+                  {/* Stars */}
+                  <div className="flex items-center mb-2">
+                    <div className="flex mr-2">
+                      {renderStars(review.rating, 'large')}
+                    </div>
+                    {review.verified && (
+                      <div className="flex items-center text-green-600 text-sm">
+                        <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                        </svg>
+                        Verified by GreenPal
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Location and Service */}
+                  <div className="flex items-center text-sm text-gray-600 mb-1">
                     <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                      <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                     </svg>
-                    Verified by GreenPal
+                    {review.location}
                   </div>
-                )}
-              </div>
-
-              {/* Location and Service */}
-              <div className="flex items-center text-sm text-gray-600 mb-1">
-                <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
-                </svg>
-                {review.location}
-              </div>
-              <div className="text-sm text-gray-600 mb-3">
-                {review.service}
-              </div>
-
-              {/* Review Text */}
-              <p className="text-gray-800 mb-3">
-                {review.text}
-              </p>
-
-              {/* User Info */}
-              <div className="flex items-center justify-between">
-                <div className="flex items-center">
-                  <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-semibold mr-3">
-                    {review.avatar}
+                  <div className="text-sm text-gray-600 mb-3">
+                    {review.service}
                   </div>
-                  <div className="font-medium text-gray-800">{review.name}</div>
+
+                  {/* Review Text */}
+                  <p className="text-gray-800 mb-3">
+                    {review.text}
+                  </p>
+
+                  {/* User Info */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center">
+                      <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-semibold mr-3">
+                        {review.avatar}
+                      </div>
+                      <div className="font-bold text-gray-800">{review.name}</div>
+                    </div>
+                    <div className="text-sm text-gray-400">{review.date}</div>
+                  </div>
                 </div>
-                <div className="text-sm text-gray-500">{review.date}</div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        {/* Read More Button */}
-        <div className="text-center">
-          <button className="w-full sm:w-auto px-8 py-3 border-2 border-gray-300 text-gray-700 rounded-full font-medium hover:bg-gray-50 transition-all duration-200">
-            Read More Reviews
-          </button>
+          {/* Seamless fade overlay with centered button */}
+          <div className="absolute -bottom-2 left-0 right-0 h-35">
+            {/* Multiple gradient layers for seamless effect */}
+            <div className="absolute inset-0 bg-gradient-to-t from-white via-white/60 via-white/30 via-white/10 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-white/80 to-transparent"></div>
+            
+            <div className="relative z-10 flex justify-center items-end h-full pb-4">
+              <button className="px-8 py-3 border-2 border-gray-300 text-gray-700 rounded-full font-medium hover:bg-gray-50 transition-all duration-200 bg-white/95 backdrop-blur-sm shadow-sm">
+                Read More Reviews
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

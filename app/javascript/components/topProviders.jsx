@@ -27,7 +27,7 @@ export default function TopProviders({
   ];
 
   return (
-    <section className={`py-0 sm:py-16 lg:py-20 px-0 sm:px-0 lg:px-8 bg-white ${className}`} {...props}>
+    <section className={`pt-16 pb-4 sm:py-16 lg:py-20 px-0 sm:px-0 lg:px-8 bg-white ${className}`} {...props}>
       <div className="max-w-4xl mx-0 tracking-wide">
         {/* Header */}
         <div className="text-center mb-12 px-4">
@@ -42,6 +42,7 @@ export default function TopProviders({
             <OneTopSection
               key={index}
               {...provider}
+              isLastProvider={index === providers.length - 1}
               onSeePriceClick={() => console.log(`See price for ${provider.name}`)}
             />
           ))}

@@ -11,6 +11,7 @@ export default function OneTopSection({
   testimonial = "We know your lawn and landscape is a major investment. And that is what my company specializes in preserving...",
   onSeePriceClick,
   className = '',
+  isLastProvider = false,
   ...props 
 }) {
   const renderStars = (rating) => {
@@ -64,23 +65,29 @@ export default function OneTopSection({
             onClick={onSeePriceClick}
             className="w-46 px-6 py-2 border-2 border-[#FF9513] text-[#FF9513] rounded-full font-medium hover:bg-orange-50 transition-all duration-200"
           >
-            See Price&gt;
+            See Price<span className='scale-y-90 inline-block'>&rang;</span>
           </button>
         </div>
       </div>
       
       {/* Testimonial */}
       <div className="pt-0">
-        <blockquote className="text-gray-700 italic mb-3">
-          "{testimonial}"
-        </blockquote>
-        <button className="text-blue-500 hover:text-blue-600 font-medium">
+        <div className="relative overflow-hidden">
+          <blockquote className="text-gray-700 italic mb-3 pb-2">
+            {testimonial}
+          </blockquote>
+          {/* Vertical fade effect at end of description */}
+          <div className="absolute bottom-2 left-0 w-full h-8 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none"></div>
+        </div>
+        <button className="text-[#23AAE8] hover:text-blue-600 font-medium underline">
           Read More
         </button>
       </div>
       
-      {/* Separator line at bottom */}
-      <div className="border-b border-gray-200 mt-6"></div>
+      {/* Separator line at bottom - only show if not last provider */}
+      {!isLastProvider && (
+        <div className="border-b border-gray-200 mt-6"></div>
+      )}
     </div>
   );
 }

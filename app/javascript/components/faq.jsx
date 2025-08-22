@@ -35,66 +35,73 @@ export default function FAQ({
   };
 
   return (
-    <section className={`py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 ${className}`} {...props}>
+    <section className={`pt-12 pb-4 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 ${className}`} {...props}>
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-0 px-6">
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-800 mb-4 tracking-wide">
+          <h2 className="text-4xl sm:text-4xl font-bold text-gray-700 mb-4 tracking-wide">
             How does GreenPal Work?
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-500 max-w-2xl mx-auto">
             Common questions about how GreenPal can help you{' '}
-            <span className="text-green-500 font-semibold">hire the best</span>{' '}
+            <span className="text-green-400 font-semibold">hire the best</span>{' '}
             lawn care service in Indianapolis
           </p>
         </div>
         
-        {/* FAQ Items */}
-        <div>
-          {faqs.map((faq, index) => (
-            <div key={index}>
-              <button
-                onClick={() => toggleFAQ(index)}
-                className="w-full py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors duration-200"
-              >
-                <span className="text-lg font-medium text-gray-800 pr-4">
-                  {faq.question}
-                </span>
-                <svg
-                  className={`w-5 h-5 text-gray-500 transform transition-transform duration-200 flex-shrink-0 ${
-                    openIndex === index ? 'rotate-180' : ''
-                  }`}
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
+        {/* FAQ Items with Blur Overlay */}
+        <div className="relative">
+          <div className="mb-8">
+            {faqs.map((faq, index) => (
+              <div key={index}>
+                <button
+                  onClick={() => toggleFAQ(index)}
+                  className="w-full py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors duration-200"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
+                  <span className="text-lg font-medium text-gray-800 pr-4">
+                    {faq.question}
+                  </span>
+                  <svg
+                    className={`w-5 h-5 text-gray-500 transform transition-transform duration-200 flex-shrink-0 ${
+                      openIndex === index ? 'rotate-180' : ''
+                    }`}
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                
+                {openIndex === index && (
+                  <div className="pb-6">
+                    <p className="text-gray-600 leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </div>
+                )}
+                
+                {/* Light grey separator - except for last item */}
+                {index < faqs.length - 1 && (
+                  <div className="border-b border-gray-200"></div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Seamless fade overlay with button positioned lower */}
+          <div className="absolute -bottom-4 left-0 right-0 h-32">
+            {/* Multiple gradient layers for seamless effect */}
+            <div className="absolute inset-0 bg-gradient-to-t from-gray-50 via-gray-50/60 via-gray-50/30 via-gray-50/10 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-gray-50/80 to-transparent"></div>
+            
+            <div className="relative z-10 flex justify-center items-end h-full pb-2">
+              <button className="w-full max-w-md py-4 border-2 bg-white/95 backdrop-blur-sm border-orange-400 text-orange-500 text-xl rounded-full font-semibold hover:bg-orange-50 transition-all duration-200 shadow-sm">
+                See all FAQs <span className='scale-y-75 inline-block'>&rang;</span>
               </button>
-              
-              {openIndex === index && (
-                <div className="pb-6">
-                  <p className="text-gray-600 leading-relaxed">
-                    {faq.answer}
-                  </p>
-                </div>
-              )}
-              
-              {/* Light grey separator - except for last item */}
-              {index < faqs.length - 1 && (
-                <div className="border-b border-gray-200"></div>
-              )}
             </div>
-          ))}
+          </div>
         </div>
-
-        {/* See all FAQs button */}
-        <div className="text-center mt-8">
-          <button className="w-full py-4 border-2 bg-white border-orange-400 text-orange-500 text-xl rounded-full font-semibold hover:bg-orange-50 transition-all duration-200">
-            See all FAQs <span className='scale-y-75 inline-block'>&rang;</span>
-          </button>
-        </div>
-
       </div>
     </section>
   );

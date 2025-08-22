@@ -78,7 +78,7 @@ export default function TrustIndicators({
               <h3 className="text-3xl font-bold text-white whitespace-nowrap">4.8/5</h3>
               
               <p className="text-white/90 whitespace-nowrap">
-                6,510/n reviews
+                6,510 reviews
               </p>
               <div>
                 <img

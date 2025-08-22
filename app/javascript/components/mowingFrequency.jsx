@@ -20,7 +20,7 @@ export default function MowingFrequency({
   ];
 
   return (
-    <section className={`py-6 sm:py-16 lg:py-20 px-0 sm:px-6 lg:px-8 bg-white ${className}`} {...props}>
+    <section className={`pt-6 sm:py-16 lg:py-20 px-0 sm:px-6 lg:px-8 bg-white ${className}`} {...props}>
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
@@ -41,8 +41,8 @@ export default function MowingFrequency({
                 1×
               </div>
               <div>
-                <h3 className="text-large font-semibold text-gray-800 mb-2">One-Time Cuts</h3>
-                <p className="text-gray-600 text-sm mb-5">
+                <h3 className="text-large font-extrabold text-gray-800 mb-2">One-Time Cuts</h3>
+                <p className="text-gray-500 text-sm mb-5">
                   Great for anyone looking to take a break from mowing their lawn.
                 </p>
               </div>
@@ -58,8 +58,8 @@ export default function MowingFrequency({
                 </svg>
               </div>
               <div>
-                <h3 className="text-large font-semibold text-gray-800 mb-2 mt-5">Recurring Service</h3>
-                <p className="text-gray-600 text-sm">
+                <h3 className="text-large font-extrabold text-gray-800 mb-2 mt-5">Recurring Service</h3>
+                <p className="text-gray-500 text-sm">
                   Perfect for those in need of weekly, bi-weekly or monthly cuts.
                 </p>
               </div>
@@ -115,10 +115,10 @@ export default function MowingFrequency({
 
         {/* Savings Banner */}
         <div className="text-center mb-8">
-          <p className="text-gray-700 text-lg mb-2">
+          <p className="text-gray-700 text-xl mb-0">
             Weekly customers save
           </p>
-          <p className="text-orange-400 font-bold text-base">
+          <p className="text-orange-400 font-extrabold text-xl scale-y-90">
             up to 30%
           </p>
         </div>

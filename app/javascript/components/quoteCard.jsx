@@ -27,6 +27,16 @@ export default function QuoteCard({
       price: 85,
       priceLabel: "/mowing",
       avgPriceText: "Avg. Price:"
+    },
+    {
+      profileImage: '/pfp.jpg',
+      isAvailable: true,
+      companyName: "Elite Yard Services",
+      rating: 4.7,
+      reviewCount: 2856,
+      price: 65,
+      priceLabel: "/mowing",
+      avgPriceText: "Avg. Price:"
     }
   ];
 

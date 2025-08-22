@@ -5,7 +5,7 @@ export default function InstantQuote({
   className = '',
   ...props 
 }) {
-  const [zipCode, setZipCode] = useState('29044');
+  const [zipCode, setZipCode] = useState('10155');
   const [grassHeight, setGrassHeight] = useState('Less than 10" tall');
   const [frequency, setFrequency] = useState('Every Week');
   const [estimatedPrice, setEstimatedPrice] = useState(48.00);
@@ -42,7 +42,7 @@ export default function InstantQuote({
   };
 
   return (
-    <section className={`py-o sm:py-1 lg:py-2 px-2 sm:px-6 lg:px-8 bg-stone-100 ${className}`} {...props}>
+    <section className={`py-6 sm:py-1 lg:py-2 px-2 sm:px-6 lg:px-8 bg-stone-100 ${className}`} {...props}>
       <div className="max-w-md mx-auto">
         <div className="overflow-hidden">
           {/* Header */}
@@ -59,28 +59,28 @@ export default function InstantQuote({
           </div>
         <div className="px-3 mb-4">
           {/* Map Section with Zip Code */}
-          <div className="relative h-48 bg-gray-100">
+          <div className="relative h-24 bg-gray-100">
                 {/* Placeholder for map - you would integrate with Google Maps or similar */}
                 <div className="absolute inset-0 bg-gradient-to-br from-green-100 to-blue-100 flex items-center justify-center rounded-2xl">
                 <div className="text-center">
-                    <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-2">
-                    <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-1">
+                    <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 40 40">
                         <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                     </svg>
                     </div>
-                    <div className="text-sm text-gray-600">Columbia, SC</div>
+                    <div className="text-xs text-gray-600">Columbia, SC</div>
                 </div>
                 </div>
                 
-                {/* Zip Code Input */}
-                <div className="absolute top-4 left-4 right-4">
-                <div className="bg-white rounded-lg p-3 shadow-md">
-                    <label className="text-sm text-gray-600 mb-1 block">Zip Code:</label>
+                {/* Zip Code Input - Inline */}
+                <div className="absolute top-2 left-2 right-2">
+                <div className="bg-white rounded-lg p-2 shadow-md flex items-center space-x-2">
+                    <label className="text-sm text-gray-600 whitespace-nowrap">Zip Code:</label>
                     <input
                     type="text"
                     value={zipCode}
                     onChange={(e) => setZipCode(e.target.value)}
-                    className="w-full text-lg font-semibold text-gray-800 bg-transparent border-none outline-none"
+                    className="flex-1 text-sm font-semibold text-gray-800 bg-transparent border-none outline-none"
                     maxLength="5"
                     />
                 </div>

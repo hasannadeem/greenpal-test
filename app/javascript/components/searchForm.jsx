@@ -38,6 +38,9 @@ export default function SearchForm({
         >
           See Prices <span className='scale-y-75 inline-block'>&rang;</span>
         </Button>
+        <p className="text-[20px] font-semibold text-white/90 sm:text-lg md:text-xl lg:text-2xl max-w-2xl mx-auto drop-shadow-md leading-relaxed px-4 mt-2 mb-0 pl-9">
+          Get a free instant quote &#x2935;
+        </p>
       </form>
     </div>
   );

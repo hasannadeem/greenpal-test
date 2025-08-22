@@ -126,30 +126,30 @@ export default function SearchSection({
   );
 
   return (
-    <section className={`${searchState === 'initial' ? 'py-16' : 'py-8'} px-4 sm:px-6 lg:px-8 bg-sky-100 ${searchState !== 'initial' ? 'min-h-screen' : ''} ${className}`} {...props}>
+    <section className={`${searchState === 'initial' ? 'py-6' : 'py-8'} px-4 sm:px-6 lg:px-8 bg-sky-100 ${searchState !== 'initial' ? 'min-h-screen' : ''} ${className}`} {...props}>
       <div className={`mx-auto text-center ${searchState === 'initial' ? 'max-w-4xl' : 'max-w-2xl'}`}>
         
         {/* Initial State Content */}
         {searchState === 'initial' && (
           <>
             {/* Breadcrumb */}
-            <div className="mb-8 text-left">
-              <p className="text-sm text-gray-500">
-                <span className="text-blue-400 hover:text-blue-500 cursor-pointer">GreenPal</span>
-                <span className="mx-2">&gt;</span>
-                <span className="text-blue-400 hover:text-blue-500 cursor-pointer">Ohio</span>
-                <span className="mx-2">&gt;</span>
+            <div className="mb-6 text-left">
+              <p className="text-xs text-gray-400 mx-5">
+                <span className="text-[#5EC0EF] hover:text-blue-500 cursor-pointer">GreenPal</span>
+                <span className="mx-1">&gt;</span>
+                <span className="text-[#5EC0EF] hover:text-blue-500 cursor-pointer">Ohio</span>
+                <span className="mx-1">&gt;</span>
                 <span className="text-gray-600">Columbus Lawn Care</span>
               </p>
             </div>
 
             {/* Main Heading */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-800 mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-800 mb-2 leading-tight">
               Find Trusted Lawn Care Pros Instantly
             </h1>
 
             {/* Subtitle */}
-            <p className="text-lg sm:text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl text-gray-600 mb-6 max-w-2xl mx-auto">
               Search by Name or Zip Code. Easy booking in seconds
             </p>
 

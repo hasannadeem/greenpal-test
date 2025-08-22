@@ -31,6 +31,16 @@ export default function RecentlyMowed({
       lastMowed: '1 month ago',
       serviceFrequency: 'Bi-weekly',
       description: 'I want the front and sides of the house mowed twice a month, the far back just once a month. I do not want the inside of the fenced back yard mowed at this time. Let me know if you have more questions.'
+    },
+    {
+      image: '/lawnn.jpg', // placeholder for lawn image
+      title: 'Yard Cutting',
+      location: 'Dallas, Texas',
+      nearLocation: 'Near Premium Lawn Care near Downtown',
+      price: 65,
+      lastMowed: '3 weeks ago',
+      serviceFrequency: 'Monthly',
+      description: 'Looking for reliable lawn maintenance for my backyard and front garden area. Need someone who can handle both mowing and basic trimming services on a regular basis.'
     }
   ];
 
@@ -55,27 +65,24 @@ export default function RecentlyMowed({
           </p>
         </div>
 
-        {/* Carousel */}
-        <div className="relative">
-          <div className="flex overflow-hidden">
+        {/* Carousel with Peek Effect */}
+        <div className="relative overflow-hidden">
+          <div 
+            className="flex transition-transform duration-300 ease-in-out gap-2 sm:gap-3 pl-2 sm:pl-4 lg:pl-8"
+            style={{ transform: `translateX(-${currentSlide * (270 + 8)}px)` }}
+          >
             {recentJobs.map((job, index) => (
-              <div
-                key={index}
-                className={`w-full flex-shrink-0 transition-transform duration-300 ${
-                  index === currentSlide ? 'translate-x-0' : 'translate-x-full'
-                }`}
-                style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-              >
-                <div className="bg-white rounded-2xl overflow-hidden max-w-sm mx-auto">
-                  {/* Image with Price Badge */}
+              <div key={index} className="flex-shrink-0" style={{ width: '270px' }}>
+                <div className="space-y-4">
+                  {/* Separate Rounded Image with Price Badge */}
                   <div className="relative">
                     <img 
                       src={job.image} 
                       alt={`${job.title} in ${job.location}`}
-                      className="w-full h-48 object-cover"
+                      className="w-full h-48 object-cover rounded-2xl"
                     />
                     {/* Logo Overlay */}
-                    <div className="absolute top-0 left-4">
+                    <div className="absolute top-4 left-4">
                       <Logo 
                         alt="GreenPal Logo"
                         width="12"
@@ -84,7 +91,7 @@ export default function RecentlyMowed({
                       />
                     </div>
                     {/* Price Badge */}
-                    <div className="absolute top-[-1px] right-2">
+                    <div className="absolute top-0 right-2">
                       <div className="relative">
                         <img 
                           src="/rb.png" 
@@ -101,35 +108,35 @@ export default function RecentlyMowed({
                     </div>
                   </div>
 
-                  {/* Content */}
-                  <div className="p-6">
+                  {/* Content Section - No Card Background */}
+                  <div className="space-y-3">
                     {/* Title and Location */}
-                    <h3 className="text-xl font-bold text-gray-800 mb-1">
+                    <h3 className="text-xl font-bold text-gray-800">
                       {job.title} — {job.location}
                     </h3>
-                    <p className="text-gray-600 text-sm mb-4 flex items-center">
-                      <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                    <p className="text-gray-600 text-sm flex items-start">
+                      <svg className="w-4 h-4 mr-1 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                       </svg>
-                      {job.nearLocation}
+                      <span>{job.nearLocation}</span>
                     </p>
 
                     {/* Job Details */}
-                    <div className="space-y-2 mb-4">
+                    <div className="space-y-2">
                       <div className="flex items-center text-sm">
-                        <span className="text-green-600 font-semibold mr-2">$</span>
+                        <span className="text-[#8FB742] font-semibold mr-3 text-lg">$</span>
                         <span className="text-gray-700">
                           <strong>Price:</strong> ${job.price} per cut
                         </span>
                       </div>
                       <div className="flex items-center text-sm">
-                        <div className="w-4 h-4 bg-green-500 rounded-full mr-2"></div>
+                        <div className="w-4 h-4 bg-[#8FB742] rounded-full mr-2"></div>
                         <span className="text-gray-700">
                           <strong>Last Mowed:</strong> {job.lastMowed}
                         </span>
                       </div>
                       <div className="flex items-center text-sm">
-                        <svg className="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <svg className="w-4 h-4 text-[#8FB742] mr-2" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd" />
                         </svg>
                         <span className="text-gray-700">
@@ -138,10 +145,12 @@ export default function RecentlyMowed({
                       </div>
                     </div>
 
-                    {/* Description */}
-                    <p className="text-gray-600 text-sm leading-relaxed">
-                      {job.description}
-                    </p>
+                    {/* Description Bubble */}
+                    <div className="bg-gray-100 rounded-2xl p-4 relative">
+                      <p className="text-gray-700 text-sm leading-relaxed">
+                        {job.description}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
