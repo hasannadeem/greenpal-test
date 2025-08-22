@@ -20,7 +20,7 @@ export default function HowWork({
   ];
 
   return (
-    <section className={`py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-green-100 ${className}`} {...props}>
+    <section className={`py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-[#E6FCF1] ${className}`} {...props}>
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12 px-5">
