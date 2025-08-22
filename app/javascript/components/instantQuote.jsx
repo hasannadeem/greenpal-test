@@ -156,7 +156,7 @@ export default function InstantQuote({
             <Button
               size="large"
               className="w-full py-4 text-lg font-semibold"
-              onClick={() => console.log('See Prices clicked', { zipCode, grassHeight, frequency, estimatedPrice })}
+              //onClick={() => console.log('See Prices clicked', { zipCode, grassHeight, frequency, estimatedPrice })}
             >
               See Prices &rang;
             </Button>

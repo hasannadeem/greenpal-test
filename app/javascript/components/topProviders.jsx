@@ -43,7 +43,7 @@ export default function TopProviders({
               key={index}
               {...provider}
               isLastProvider={index === providers.length - 1}
-              onSeePriceClick={() => console.log(`See price for ${provider.name}`)}
+              //onSeePriceClick={() => console.log(`See price for ${provider.name}`)}
             />
           ))}
         </div>

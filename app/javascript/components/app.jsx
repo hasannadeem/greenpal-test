@@ -25,15 +25,15 @@ import AboutCity from './aboutCity';
 
 export default function App() {
   const handleSeePrices = () => {
-    console.log('See Prices clicked!');
+    //console.log('See Prices clicked!');
   };
 
   const handleSearch = (zipCode) => {
-    console.log('Search for lawn care in:', zipCode);
+    //console.log('Search for lawn care in:', zipCode);
   };
 
   const handleGetStarted = () => {
-    console.log('Get Started clicked!');
+    //console.log('Get Started clicked!');
   };
 
   return (
